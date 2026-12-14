@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-tinta: #16201c;
+  --color-papel: #f4f4f1;
+  --color-mata: #17322b;
+  --color-brasa: #d9622f;
+  --color-linha: #dcdcd6;
+  --font-titulo: 'Archivo', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+.titulo-largo {
+  font-family: var(--font-titulo);
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.costura {
+  background-image: linear-gradient(90deg, currentColor 55%, transparent 0);
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
