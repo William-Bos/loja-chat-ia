@@ -1,31 +1,25 @@
-# Alinhavo Moda & Calçados: loja com atendente de IA no site e no WhatsApp
+# Alinhavo · loja de roupas com atendente de IA no site e no WhatsApp
 
-Loja virtual de roupas e calçados (empresa fictícia, dados fictícios) com um atendente, a **Lia**, que conversa pelo chat do site e por um **simulador de WhatsApp**. Os dois canais usam o mesmo "cérebro": mesmo catálogo, mesmo estoque, mesmas respostas.
+Uma loja virtual de roupas e calçados com uma vendedora virtual, a **Lia**, que atende pelo chat do site e pelo WhatsApp. Ela tira dúvidas, sugere o tamanho certo, confere o estoque, monta a sacola e fecha o pedido, a qualquer hora.
 
-![Início](docs/prints/01-inicio.png)
+**[Ver a demonstração](https://loja-chat-ia.vercel.app)**
 
-## O que o atendente faz
-- Responde dúvidas sobre produto (tecido, caimento, cores) e mostra opções por ocasião, público e faixa de preço.
-- Confere o estoque por cor e tamanho e avisa quando acabou, oferecendo outra cor.
-- Sugere o tamanho: roupa por altura e peso, calça pela cintura, calçado pelo número (sobe um número quando a forma é pequena).
-- Coloca na sacola, calcula o frete pelo CEP, fecha o pedido com Pix (5% off) ou cartão e baixa o estoque.
-- Passa para uma vendedora quando o cliente pede ou quando não entende duas vezes.
+![Início da loja](docs/prints/01-inicio.png)
 
-| Tamanho e sacola pelo chat | Recomendação | WhatsApp com pedido fechado |
+## O que resolve
+- **Cliente sem resposta fora do horário**: a Lia responde na hora, no site e no WhatsApp, com as mesmas informações nos dois canais.
+- **Troca por tamanho errado**: sugere o tamanho pela altura e peso, pela cintura ou pelo número do calçado (e avisa quando a forma é pequena).
+- **Venda perdida por falta de estoque**: confere cor e tamanho e oferece outra opção quando acabou.
+- **Pedido que não fecha**: coloca na sacola, calcula o frete pelo CEP e fecha com Pix (5% de desconto) ou cartão.
+- **Quando precisa de gente**: passa para uma vendedora quando o cliente pede ou quando não entende a pergunta.
+- **Sem respostas inventadas**: preço, estoque e pedido vêm sempre do cadastro da loja; a IA só deixa a conversa mais natural.
+
+| Tamanho e sacola pelo chat | Recomendação | Pedido fechado no WhatsApp |
 |---|---|---|
 | ![](docs/prints/03-adicionou.png) | ![](docs/prints/04-recomendacao.png) | ![](docs/prints/05-whatsapp.png) |
 
-## Como funciona (parte técnica)
-- **Regras primeiro** (`src/cerebro/regras.ts`): entendem a intenção, consultam `src/dados/catalogo.ts` e decidem as ações (adicionar, fechar pedido, chamar humano). São a fonte da verdade.
-- **IA depois** (`api/chat.ts`, função da Vercel com Groq): reescreve o texto de forma natural usando só os fatos das regras, e responde perguntas abertas com o catálogo. Passos com número de pedido, total e Pix não passam pela IA. Sem `GROQ_API_KEY`, ou se a Groq falhar/demorar 7 s, vale o texto das regras.
-- **Um cérebro, dois canais**: `src/cerebro/index.ts#responder` é chamado pelo chat do site (`ChatSite.tsx`) e pelo simulador (`paginas/WhatsApp.tsx`). Em produção, o webhook da API oficial do WhatsApp chamaria a mesma função.
+**Tecnologias:** React, TypeScript, Tailwind CSS e IA (modelos Llama pela Groq), com testes automatizados.
 
-Stack: Vite + React 19 + TypeScript + Tailwind 4, Vitest, função serverless na Vercel. O WhatsApp é simulado.
+> Demonstração: a Alinhavo é uma loja fictícia, os produtos e clientes são inventados e o WhatsApp é simulado.
 
-## Rodar
-```bash
-npm install
-npm run dev        # http://localhost:5173 (sem IA: só regras)
-npm test           # testes do cérebro
-```
-Na Vercel: importar o repositório e, opcionalmente, criar a variável `GROQ_API_KEY` (e `GROQ_MODEL`, padrão `llama-3.3-70b-versatile`).
+<sub>Documentação técnica: [docs/TECNICO.md](docs/TECNICO.md)</sub>
