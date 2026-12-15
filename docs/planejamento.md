@@ -12,3 +12,5 @@ Bot de WhatsApp com IA para loja de roupas e calçados (dúvidas, ajuda na venda
 
 ## Status
 - 14/12: site (início, listas, produto com grade, sacola), chat da Lia, simulador de WhatsApp com roteiro, função Groq, 9 testes, prints em docs/prints.
+
+- 15/12/2026: README virou vitrine para clientes; a parte técnica (comandos, variáveis, estrutura, deploy) foi para `docs/TECNICO.md`.
